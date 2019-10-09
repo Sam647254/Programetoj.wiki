@@ -1,5 +1,5 @@
 # Java
-```
+```java
 /** The Command interface */
 interface Command {
   void execute();
@@ -65,10 +65,10 @@ function createSwitch(): Switch {
   return {
     commands: new Map<string, () => void>(),
     register(commandName: string, command: () => void) {
-      commands.put(commandName, command);
+      this.commands.put(commandName, command);
     },
     execute(commandName: string) {
-      commands.get(commandName)();
+      this.commands.get(commandName)();
     },
   };
 }
